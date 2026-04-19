@@ -1,26 +1,269 @@
 @import "tailwindcss";
 
+/* ============================================
+   AURÉLIA — Luxury Beauty Salon Design System
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Palette */
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE3;
+  --beige: #D9CFC4; /* Darkened from #E8DFD5 */
+  --nude-pink: #E8C4B8;
+  --nude-pink-light: #F2DDD6;
+  --gold: #C9A96E;
+  --gold-light: #D4B97A;
+  --gold-dark: #B8944F;
+  --charcoal: #2C2C2C;
+  --charcoal-light: #3D3D3D;
+  --charcoal-muted: #6B6B6B;
+  --white: #FFFFFF;
+  --off-white: #FEFCF9;
+
+  /* Functional Colors */
+  --background: var(--off-white);
+  --foreground: var(--charcoal);
+  --muted: var(--charcoal-muted);
+  --accent: var(--gold);
+  --accent-hover: var(--gold-dark);
+  --card-bg: var(--white);
+  --card-border: rgba(44, 44, 44, 0.08); /* Changed to charcoal base with more definition */
+  --border-subtle: rgba(44, 44, 44, 0.12);
+  --section-alt: var(--cream);
+  --overlay: rgba(44, 44, 44, 0.6);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(44, 44, 44, 0.04);
+  --shadow-md: 0 4px 16px rgba(44, 44, 44, 0.05);
+  --shadow-lg: 0 8px 32px rgba(44, 44, 44, 0.07);
+  --shadow-xl: 0 12px 48px rgba(44, 44, 44, 0.09);
+  --shadow-gold: 0 4px 20px rgba(201, 169, 110, 0.12);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(44, 44, 44, 0.1); /* Darkened from pure white */
+  --glass-blur: blur(24px);
 }
+
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-beige: var(--beige);
+  --color-nude-pink: var(--nude-pink);
+  --color-nude-pink-light: var(--nude-pink-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-charcoal-muted: var(--charcoal-muted);
+  --color-off-white: var(--off-white);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-section-alt: var(--section-alt);
+  --color-overlay: var(--overlay);
+  --color-accent: var(--accent);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============= Base ============= */
+
+* {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--nude-pink);
+  color: var(--charcoal);
+}
+
+/* ============= Scrollbar ============= */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 99px;
+}
+
+/* ============= Glass Card ============= */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+}
+
+/* ============= Gold Gradient Text ============= */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============= Luxury Button ============= */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-luxury:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-luxury-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: transparent;
+  color: var(--charcoal);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--beige);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-luxury-outline:hover {
+  background: var(--charcoal);
+  color: var(--cream);
+  border-color: var(--charcoal);
+}
+
+/* ============= Section Divider ============= */
+.section-divider {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto;
+}
+
+/* ============= Gold Line ============= */
+.gold-line {
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+
+/* ============= Loading Skeleton ============= */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--cream) 25%, var(--cream-dark) 50%, var(--cream) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ============= Form Styles ============= */
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1.125rem;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  color: var(--charcoal);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.08);
+}
+
+.form-input::placeholder {
+  color: var(--charcoal-muted);
+  font-size: 0.8125rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+  margin-bottom: 0.375rem;
+}
+
+/* ============= Utilities — Scrollbar Hide ============= */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--beige);
+  border-radius: 99px;
 }
